@@ -229,7 +229,13 @@ const styles = StyleSheet.create({
   },
   modalText: {
     color: "white",
-    fontSize: 20,
+    fontSize: 25,
+    textAlign: "center",
+    marginBottom: 10,
+    fontWeight: "bold",
+    textDecorationLine: "underline",
+    textDecorationStyle: "solid",
+    textDecorationColor: "white",
   },
   pressablePressed: {
     backgroundColor: "gray",
