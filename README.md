@@ -1,6 +1,6 @@
 # TO DO LIST
 
-!['Logo'](assets/imaghes/icon.png)
+!['Logo'](assets/images/icon.png)
 
 Proyecto desarrollado para practicar.
 
