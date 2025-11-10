@@ -25,6 +25,7 @@ const index = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [selectedItem, setSelectedItem] = useState("");
   const [modalVisible, setModalVisible] = useState(false);
+  const [modal2Visible, setModal2Visible] = useState(false);
 
   const handleAddTask = async () => {
     if (task.trim() === "") {
@@ -86,7 +87,14 @@ const index = () => {
           data={tasks}
           renderItem={({ item }) => (
             <View style={styles.flatlistContainer}>
-              <Text style={styles.flatlistItem}>{item.value}</Text>
+              <Pressable
+                onPress={() => {
+                  setSelectedItem(item.localId);
+                  setModal2Visible(true);
+                }}
+              >
+                <Text style={styles.flatlistItem}>{item.value}</Text>
+              </Pressable>
               <Pressable
                 onPress={() => {
                   setSelectedItem(item.localId);
@@ -106,7 +114,7 @@ const index = () => {
       </View>
       <Modal
         animationType="fade"
-        transparent={true}
+        transparent={false}
         visible={modalVisible}
         onRequestClose={() => setModalVisible(false)}
       >
@@ -136,6 +144,28 @@ const index = () => {
           </Pressable>
         </View>
       </Modal>
+      <Modal
+        animationType="fade"
+        transparent={false}
+        visible={modal2Visible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalView}>
+          <Text style={styles.modalText}>
+            {tasks.find((task) => task.localId === selectedItem)?.value}
+          </Text>
+          <Pressable
+            onPress={() => setModal2Visible(false)}
+            style={({ pressed }) => [
+              styles.modalPressable,
+              { backgroundColor: "blue" },
+              pressed && styles.pressablePressed,
+            ]}
+          >
+            <Text style={styles.pressableText}>Cerrar</Text>
+          </Pressable>
+        </View>
+      </Modal>
     </View>
   );
 };
@@ -162,11 +192,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     maxHeight: height * 0.05,
+    marginBottom: 10,
   },
   taskInput: {
     color: "white",
     borderColor: "white",
     borderWidth: 1,
+    borderRightWidth: 0,
     backgroundColor: "#1d1d1dff",
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
@@ -190,25 +222,25 @@ const styles = StyleSheet.create({
     fontSize: 25,
   },
   flatlistContainer: {
-    maxHeight: height * 0.76,
+    maxHeight: height * 0.74,
     maxWidth: width * 0.95,
     flexDirection: "row",
-    alignItems: "center",
-    marginVertical: 8,
+    alignItems: "stretch",
+    justifyContent: "space-between",
+    marginVertical: 10,
   },
   flatlistItem: {
     width: width * 0.85,
-    height: height * 0.05,
     backgroundColor: "#1d1d1dff",
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
     borderWidth: 1,
+    borderRightWidth: 0,
     borderColor: "white",
     color: "white",
-    marginVertical: 8,
-    fontSize: 18,
-    textAlignVertical: "center",
-    paddingLeft: 15,
+    fontSize: 17,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
   },
   flatlistPressable: {
     borderColor: "white",
@@ -216,7 +248,6 @@ const styles = StyleSheet.create({
     backgroundColor: "red",
     borderTopRightRadius: 10,
     borderBottomRightRadius: 10,
-    height: height * 0.05,
     width: width * 0.1,
     alignItems: "center",
     justifyContent: "center",
@@ -225,17 +256,14 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(100, 100, 100, 0.8)",
+    backgroundColor: "rgba(19, 19, 19, 0.9)",
   },
   modalText: {
     color: "white",
     fontSize: 25,
     textAlign: "center",
-    marginBottom: 10,
+    margin: 10,
     fontWeight: "bold",
-    textDecorationLine: "underline",
-    textDecorationStyle: "solid",
-    textDecorationColor: "white",
   },
   pressablePressed: {
     backgroundColor: "gray",
